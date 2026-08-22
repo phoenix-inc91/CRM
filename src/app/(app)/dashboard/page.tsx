@@ -8,7 +8,8 @@ import { TaskList } from "@/components/leads/task-list";
 import { StatusBadge } from "@/components/leads/status-badge";
 import { NewLeadDialog } from "@/components/leads/new-lead-dialog";
 import { PIPELINE_STAGES, STATUS_LABELS, type Lead, type LeadStatus } from "@/lib/types";
-import { formatDate, todayISO } from "@/lib/utils";
+import { todayISO } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 
 export const metadata = { title: "Dashboard · Lead CRM" };
 
@@ -143,7 +144,7 @@ export default async function DashboardPage() {
               </div>
               <StatusBadge status={lead.status} />
               <span className="hidden text-xs text-muted-foreground sm:block">
-                {formatDate(lead.created_at)}
+                <Time value={lead.created_at} />
               </span>
             </Link>
           ))}

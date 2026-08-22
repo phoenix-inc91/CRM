@@ -15,7 +15,7 @@ import { AttachmentsPanel } from "@/components/leads/attachments-panel";
 import { TaskList } from "@/components/leads/task-list";
 import { DeleteLeadButton } from "@/components/leads/delete-lead-button";
 import { SOURCE_LABELS, type Activity, type Attachment, type EmailRecord, type EmailTemplate, type Lead } from "@/lib/types";
-import { formatDate } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 
 export default async function LeadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireSession();
@@ -51,7 +51,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
           <p className="text-sm text-muted-foreground">
             {[typedLead.job_title, typedLead.company].filter(Boolean).join(" at ") || "No company on file"}
             {" · "}
-            {SOURCE_LABELS[typedLead.source]} · added {formatDate(typedLead.created_at)}
+            {SOURCE_LABELS[typedLead.source]} · added <Time value={typedLead.created_at} />
           </p>
         </div>
         <DeleteLeadButton id={typedLead.id} name={typedLead.full_name} />
@@ -132,7 +132,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
                 <TagList tags={typedLead.tags} max={8} />
               </div>
               <p className="pt-2 text-xs text-muted-foreground">
-                Last contacted {formatDate(typedLead.last_contacted_at)}
+                Last contacted <Time value={typedLead.last_contacted_at} />
               </p>
             </CardContent>
           </Card>

@@ -8,7 +8,7 @@ import {
   StickyNote,
 } from "lucide-react";
 import type { Activity, ActivityType, EmailRecord } from "@/lib/types";
-import { formatDateTime } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -121,7 +121,7 @@ export function ActivityTimeline({
                   </Badge>
                 ) : null}
                 <span className="ml-auto text-xs text-muted-foreground">
-                  {formatDateTime(entry.at)}
+                  <Time value={entry.at} mode="datetime" />
                 </span>
               </div>
               {entry.detail ? (

@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { PIPELINE_STAGES, STATUS_LABELS, type Lead, type LeadStatus } from "@/lib/types";
 import { PriorityDot } from "@/components/leads/status-badge";
-import { cn, formatDate } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 import { updateLeadStatus } from "@/server/actions/leads";
 
 /**
@@ -85,7 +86,7 @@ export function PipelineBoard({ leads }: { leads: Lead[] }) {
                   <div className="mt-2 flex items-center justify-between">
                     <PriorityDot priority={lead.priority} />
                     <span className="text-[11px] text-muted-foreground">
-                      {formatDate(lead.last_contacted_at)}
+                      <Time value={lead.last_contacted_at} />
                     </span>
                   </div>
                 </article>

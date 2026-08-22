@@ -76,8 +76,10 @@ test.describe("core CRM flows", () => {
     await page.waitForURL(/\/leads\/[0-9a-f-]{36}/);
 
     await page.getByTestId("lead-status-select").selectOption("qualified");
-    await expect(page.getByTestId("timeline").getByText(/Status change/)).toBeVisible({
-      timeout: 15_000,
-    });
+    // The entry renders a "Status change" title and a "Status changed from X
+    // to Y" detail line; match the detail so the assertion stays unambiguous.
+    await expect(
+      page.getByTestId("timeline").getByText("Status changed from new to qualified"),
+    ).toBeVisible({ timeout: 15_000 });
   });
 });

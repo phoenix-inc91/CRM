@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Attachment } from "@/lib/types";
-import { formatDate } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 import { deleteAttachment, getAttachmentUrl, uploadAttachment } from "@/server/actions/attachments";
 
 export function AttachmentsPanel({
@@ -60,7 +60,7 @@ export function AttachmentsPanel({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm">{file.file_name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {formatDate(file.created_at)}
+                  <Time value={file.created_at} />
                   {file.size_bytes ? ` · ${Math.max(1, Math.round(file.size_bytes / 1024))} KB` : ""}
                 </p>
               </div>

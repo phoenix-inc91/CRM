@@ -19,7 +19,7 @@ import {
 import { EmptyState } from "@/components/ui/empty-state";
 import { PriorityDot, StatusBadge, TagList } from "@/components/leads/status-badge";
 import { LEAD_STATUSES, STATUS_LABELS, type Lead, type LeadStatus } from "@/lib/types";
-import { formatDate } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 import { bulkLeadAction } from "@/server/actions/leads";
 
 const SORTABLE = [
@@ -221,10 +221,10 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                   <PriorityDot priority={lead.priority} />
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">
-                  {formatDate(lead.last_contacted_at)}
+                  <Time value={lead.last_contacted_at} />
                 </TableCell>
                 <TableCell className="text-sm text-muted-foreground">
-                  {formatDate(lead.created_at)}
+                  <Time value={lead.created_at} />
                 </TableCell>
                 <TableCell>
                   <TagList tags={lead.tags} />

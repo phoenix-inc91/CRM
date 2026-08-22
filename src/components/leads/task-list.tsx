@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { cn, relativeDay, todayISO } from "@/lib/utils";
+import { cn, todayISO } from "@/lib/utils";
+import { Time } from "@/components/ui/time";
 import { deleteTask, snoozeTask, toggleTask } from "@/server/actions/tasks";
 
 export type TaskRow = {
@@ -75,7 +76,7 @@ export function TaskList({
               </p>
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <span className={cn(overdue && "text-destructive", dueToday && "text-amber-600")}>
-                  {relativeDay(task.due_date)}
+                  <Time value={task.due_date} mode="relative-day" />
                 </span>
                 {showLead && task.lead_id ? (
                   <Link href={`/leads/${task.lead_id}`} className="hover:underline">
