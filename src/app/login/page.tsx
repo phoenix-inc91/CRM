@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { LoginForm } from "./login-form";
+import { signupsEnabled } from "@/lib/auth-config";
 
 export const metadata = { title: "Sign in · Lead CRM" };
 
@@ -8,7 +9,7 @@ export default function LoginPage() {
     <main className="grid min-h-screen lg:grid-cols-2">
       <div className="flex items-center justify-center px-6 py-16">
         <Suspense fallback={null}>
-          <LoginForm />
+          <LoginForm allowSignup={signupsEnabled()} />
         </Suspense>
       </div>
 

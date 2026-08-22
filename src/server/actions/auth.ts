@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { emailSchema } from "@/lib/validation";
+import { signupsEnabled } from "@/lib/auth-config";
 import { fail, ok, type ActionResult } from "./result";
 
 function siteUrl() {
@@ -39,6 +40,7 @@ export async function signUpWithPassword(
   const password = String(formData.get("password") ?? "");
   const fullName = String(formData.get("full_name") ?? "").trim();
 
+  if (!signupsEnabled()) return fail("Signups are disabled on this instance");
   if (!email.success) return fail("Enter a valid email address");
   if (password.length < 6) return fail("Password must be at least 6 characters");
 
@@ -67,7 +69,13 @@ export async function sendMagicLink(
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: email.data,
-    options: { emailRedirectTo: `${siteUrl()}/auth/callback` },
+    options: {
+      emailRedirectTo: `${siteUrl()}/auth/callback`,
+      // Magic links sign existing users in; they must never be a back door
+      // for creating an account. This defaults to true, which would let
+      // anyone register themselves even with the signup form hidden.
+      shouldCreateUser: false,
+    },
   });
   if (error) return fail(error.message);
 

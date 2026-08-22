@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { sendMagicLink, signInWithPassword, signUpWithPassword } from "@/server/actions/auth";
 
-export function LoginForm() {
+export function LoginForm({ allowSignup = false }: { allowSignup?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = params.get("next") ?? "/dashboard";
@@ -59,9 +59,9 @@ export function LoginForm() {
       </div>
 
       <Tabs value={mode} onValueChange={setMode}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className={allowSignup ? "grid w-full grid-cols-3" : "grid w-full grid-cols-2"}>
           <TabsTrigger value="password">Sign in</TabsTrigger>
-          <TabsTrigger value="signup">Sign up</TabsTrigger>
+          {allowSignup ? <TabsTrigger value="signup">Sign up</TabsTrigger> : null}
           <TabsTrigger value="magic">Magic link</TabsTrigger>
         </TabsList>
 
@@ -82,6 +82,7 @@ export function LoginForm() {
           </form>
         </TabsContent>
 
+        {allowSignup ? (
         <TabsContent value="signup">
           <form action={signUpAction} className="space-y-4">
             <div className="space-y-1.5">
@@ -101,6 +102,7 @@ export function LoginForm() {
             </Button>
           </form>
         </TabsContent>
+        ) : null}
 
         <TabsContent value="magic">
           <form action={linkAction} className="space-y-4">
