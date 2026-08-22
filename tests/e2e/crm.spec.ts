@@ -66,6 +66,17 @@ test.describe("core CRM flows", () => {
     await expect(page.getByTestId("timeline").getByText(subject)).toBeVisible({ timeout: 20_000 });
   });
 
+  test("signing out clears the session", async ({ page }) => {
+    await page.goto("/dashboard");
+    await page.getByRole("button", { name: "Account menu" }).click();
+    await page.getByTestId("sign-out").click();
+    await page.waitForURL(/\/login/);
+
+    // A protected route must bounce back to login, not render from a stale cookie.
+    await page.goto("/dashboard");
+    await expect(page).toHaveURL(/\/login/);
+  });
+
   test("changing status on the lead page logs it on the timeline", async ({ page }) => {
     const lead = uniqueLead("Status");
 
